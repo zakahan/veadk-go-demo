@@ -32,3 +32,27 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Local credentials (keep distributable templates)
+.env.*
+!.env.example
+!.env.*.example
+sts.json
+sts-*.json
+*.local.json
+
+# Build outputs and local runtime data
+bin/
+dist/
+/go/01-tutorials/sandbox_skills/sandbox_skills
+*.log
+*.db
+*.db-shm
+*.db-wal
+
+# Local tooling
+.agents/local/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
