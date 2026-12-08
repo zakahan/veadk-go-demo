@@ -34,7 +34,6 @@ go run . web api webui
 ## 运行效果
 
 下面展示 ADK Web 中的实际对话：Agent 通过 `bash` 执行 `pwd`、检查 `/home/gem/skills` 并读取 Skill 文件，再说明可用 Skill 及所在目录。
-这是沙箱工具调用与 Skill 查询流程；执行 GitHub 或 TOS 业务任务还需安装 Skill 所需依赖并配置相应凭证。
 
 ![ADK Web：sandbox_agent 调用沙箱工具并查询 Skill](docs/images/adk-web.png)
 
@@ -84,4 +83,4 @@ go vet ./...
 LIVE_SANDBOX=1 AGENTKIT_TOOL_ID=your-tool-id go test -count=1 -run TestLiveSandbox -v
 ```
 
-已验证火山与 BytePlus 的 CreateSession 和四个数据面接口；真实模型驱动 Skill 执行尚未验证。
+已验证火山与 BytePlus 的 CreateSession 和四个数据面接口，并在 ADK Web 中完成真实模型调用沙箱工具、读取 Skill 文件并返回结果的验证。
