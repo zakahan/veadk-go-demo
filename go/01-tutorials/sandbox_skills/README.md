@@ -3,6 +3,46 @@
 一个 VeADK Go Agent，挂载本 case 的 `SandboxToolset`：`bash`、`read_file`、`write_file`、`edit_file`。
 使用正式发布的 `veadk-go/v2 v2.0.0`，不依赖 PR #104。需要 Go 1.26.5（支持自动下载工具链）。
 
+## 调用时序
+
+采用极简调用架构：首次调用工具时创建沙箱，同一 ADK 会话复用 Endpoint；Skill 通过 TOS 挂载到 `/home/gem/skills`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户 / ADK Web
+    participant A as Go Agent / 模型
+    participant T as SandboxToolset
+    participant C as AgentKit 控制面
+    participant S as AIO 沙箱
+    participant O as TOS
+
+    Note over A: 启动时读取 prompt.md（提示词及 Skill 列表）
+    U->>A: 提交任务
+    A->>T: read_file：读取对应 SKILL.md
+    alt 当前 ADK 会话尚无沙箱，或 TTL 已到期
+        T->>C: CreateSession(ToolId, Ttl, 可选 TosMountPoints)
+        C->>S: 创建沙箱，应用 Tool 配置或请求中的挂载参数
+        S->>O: 挂载 Skill 目录到 /home/gem/skills
+        O-->>S: Skill 文件可访问
+        C-->>T: 同步返回带鉴权的 Endpoint
+        Note over T: 按 app / user / session 保存绑定，无需 GetSession 轮询
+    else 沙箱仍有效
+        Note over T: 复用当前会话的 Endpoint
+    end
+    T->>S: POST /v1/file/read
+    S-->>T: SKILL.md 内容
+    T-->>A: 工具结果
+    loop 模型按照 Skill 指令执行任务
+        A->>T: bash / read_file / write_file / edit_file
+        T->>S: 对应数据面接口，单次同步 POST
+        S-->>T: 执行结果
+        T-->>A: 工具结果
+    end
+    A-->>U: 最终回答
+    Note over C,S: TTL 到期自动回收；下次调用工具时重新创建
+```
+
 ## 准备沙箱 Tool
 
 首次使用请先阅读本地的 [创建沙箱 Tool 并挂载 Skill](docs/create-tool.md)，完成 AIO Sandbox 模板创建、角色选择、TOS 挂载和 Tool ID 配置。
