@@ -3,6 +3,10 @@
 一个 VeADK Go Agent，挂载本 case 的 `SandboxToolset`：`bash`、`read_file`、`write_file`、`edit_file`。
 使用正式发布的 `veadk-go/v2 v2.0.0`，不依赖 PR #104。需要 Go 1.26.5（支持自动下载工具链）。
 
+## 准备沙箱 Tool
+
+首次使用请先阅读本地的 [创建沙箱 Tool 并挂载 Skill](docs/create-tool.md)，完成 AIO Sandbox 模板创建、角色选择、TOS 挂载和 Tool ID 配置。
+
 ## 启动 ADK Web
 
 在本目录执行：
@@ -26,6 +30,13 @@ go run . web api webui
 - `/home/gem/skills/tos-file/SKILL.md`
 
 两份文件均已在真实沙箱读取。GitHub/TOS 的业务操作还需要相应授权。
+
+## 运行效果
+
+下面展示 ADK Web 中的实际对话：Agent 通过 `bash` 执行 `pwd`、检查 `/home/gem/skills` 并读取 Skill 文件，再说明可用 Skill 及所在目录。
+这是沙箱工具调用与 Skill 查询流程；执行 GitHub 或 TOS 业务任务还需安装 Skill 所需依赖并配置相应凭证。
+
+![ADK Web：sandbox_agent 调用沙箱工具并查询 Skill](docs/images/adk-web.png)
 
 ## 文件
 
