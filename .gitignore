@@ -56,3 +56,5 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+
+/go/01-tutorials/multi_agent_skills/multi_agent_skills
