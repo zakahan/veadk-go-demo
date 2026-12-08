@@ -67,7 +67,7 @@ sequenceDiagram
 本 case 以指定镜像为基础，只增加 TOS SDK 和同步脚本，保留原 `/opt/gem/run.sh` 入口：
 
 ```text
-enterprise-public-ap-southeast-1.cr.volces.com/vefaas-public/agentkit-sandbox:all-in-one-1.1.3
+enterprise-public-ap-southeast-1.cr.volces.com/vefaas-public/agentkit-sandbox:all-in-one-1.1.6
 ```
 
 在当前目录构建并推送到自己的镜像仓库：
@@ -154,7 +154,7 @@ python3 -m unittest discover -s image -v
 
 ## 云端实测
 
-2026-12-08 使用 BytePlus Tool、基于 AIO 1.1.6 的派生镜像和真实模型，通过 ADK Web API 验证通过（当前基础镜像已改为上述 1.1.3，尚未重新构建验证）：
+2026-12-08 使用 BytePlus Tool、基于 AIO 1.1.6 的派生镜像和真实模型，通过 ADK Web API 验证通过（当时基础镜像来自 cn-beijing 仓库；当前已改为上述 ap-southeast-1 仓库地址，尚未重新构建验证）：
 
 - 云端集成测试：三个 Agent 共用一个沙箱，分别加载 8、0、7 个 Skill；Skill 文件读取、共享文件读写、重复进入均正常。
 - 完整协作：`coordinator → analyst → coordinator → reporter → coordinator`，四次模型驱动的转交成功。三个 Agent 的实际工作目录分别为 `/home/gem/workspace-1`、`/home/gem/workspace-2`、`/home/gem/workspace-3`。
